@@ -353,13 +353,10 @@
       <!-- Subtle rose-gold divider -->
       <div class="fade-up delay-2 w-16 h-[1px] bg-gradient-to-r from-transparent via-[#C88D7F] to-transparent mb-6"></div>
 
-      <!-- 4. Date, Time & Location -->
-      <div class="fade-up delay-3 space-y-1.5 mb-7 sm:mb-8">
+      <!-- 4. Date -->
+      <div class="fade-up delay-3 mb-7 sm:mb-8">
         <p class="text-lg sm:text-[1.3rem] font-normal tracking-wide text-[#222222]">
-          19. März 2027 um 18:00
-        </p>
-        <p class="text-base sm:text-lg font-normal tracking-wide text-[#3D3937]">
-          in München
+          19. März 2027
         </p>
       </div>
 
@@ -768,7 +765,6 @@
       function downloadCalendarIcs() {
         try {
           const nowUtc = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-          // 19. März 2027 18:00 Europe/Berlin (CET = UTC+1) -> 17:00:00Z
           const icsContent = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
@@ -778,8 +774,8 @@
             'BEGIN:VEVENT',
             'UID:hochzeit-alex-miki-20270319@savethedate',
             `DTSTAMP:${nowUtc}`,
-            'DTSTART:20270319T170000Z',
-            'DTEND:20270320T010000Z',
+            'DTSTART;VALUE=DATE:20270319',
+            'DTEND;VALUE=DATE:20270320',
             'SUMMARY:Hochzeit Alex & Miki',
             'DESCRIPTION:Save the Date! Wir heiraten! Weitere Infos folgen.',
             'LOCATION:München',
@@ -895,11 +891,22 @@
         }
       }
 
+      const cheerSound = new Audio('yeah.mp3');
+      cheerSound.preload = 'auto';
+      cheerSound.volume = 1;
+
+      function playCrowdCheer() {
+        const sound = cheerSound.cloneNode();
+        sound.volume = 1;
+        sound.play().catch(() => {});
+      }
+
       // Expose celebratory click handler for disco balls
       window.triggerDiscoCelebration = function (ev) {
         const x = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
         const y = ev && ev.clientY ? ev.clientY : window.innerHeight / 3;
         spawnConfettiBurst(x, y, 48);
+        playCrowdCheer();
       };
 
       /* -------------------------------------------------------------------
@@ -940,6 +947,7 @@
           btnConfetti.addEventListener('click', (e) => {
             const rect = btnConfetti.getBoundingClientRect();
             spawnConfettiBurst(rect.left + rect.width / 2, rect.top, 65);
+            playCrowdCheer();
           });
         }
 
