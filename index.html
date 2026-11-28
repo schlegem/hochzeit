@@ -896,9 +896,9 @@
       cheerSound.volume = 1;
 
       function playCrowdCheer() {
-        const sound = cheerSound.cloneNode();
-        sound.volume = 1;
-        sound.play().catch(() => {});
+        cheerSound.pause();
+        cheerSound.currentTime = 0;
+        cheerSound.play().catch(() => {});
       }
 
       // Expose celebratory click handler for disco balls
